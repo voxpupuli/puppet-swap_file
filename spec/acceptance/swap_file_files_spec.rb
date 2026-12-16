@@ -23,8 +23,8 @@ describe 'swap_file::files defined type' do
       end
 
       it 'contains the default fstab setting' do
-        shell('cat /etc/fstab | grep /mnt/swap.1', acceptable_exit_codes: [0])
-        shell('cat /etc/fstab | grep defaults', acceptable_exit_codes: [0])
+        shell('grep /mnt/swap.1 /etc/fstab', acceptable_exit_codes: [0])
+        shell('grep defaults /etc/fstab', acceptable_exit_codes: [0])
       end
     end
 
@@ -47,8 +47,8 @@ describe 'swap_file::files defined type' do
       end
 
       it 'contains the default fstab setting' do
-        shell('cat /etc/fstab | grep /mnt/swapfile', acceptable_exit_codes: [0])
-        shell('cat /etc/fstab | grep defaults', acceptable_exit_codes: [0])
+        shell('grep /mnt/swapfile /etc/fstab', acceptable_exit_codes: [0])
+        shell('grep defaults /etc/fstab', acceptable_exit_codes: [0])
       end
     end
 
@@ -78,8 +78,8 @@ describe 'swap_file::files defined type' do
       end
 
       it 'contains the default fstab setting' do
-        shell('cat /etc/fstab | grep /mnt/swapfile1', acceptable_exit_codes: [0])
-        shell('cat /etc/fstab | grep /mnt/swapfile2', acceptable_exit_codes: [0])
+        shell('grep /mnt/swapfile1 /etc/fstab', acceptable_exit_codes: [0])
+        shell('grep /mnt/swapfile2 /etc/fstab', acceptable_exit_codes: [0])
       end
     end
   end

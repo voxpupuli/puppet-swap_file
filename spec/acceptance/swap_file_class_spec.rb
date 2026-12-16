@@ -36,8 +36,8 @@ describe 'swap_file class' do
       end
 
       it 'contains the default fstab setting' do
-        shell('cat /etc/fstab | grep /mnt/swap.1', acceptable_exit_codes: [0])
-        shell('cat /etc/fstab | grep defaults', acceptable_exit_codes: [0])
+        shell('grep /mnt/swap.1 /etc/fstab', acceptable_exit_codes: [0])
+        shell('grep defaults /etc/fstab', acceptable_exit_codes: [0])
       end
 
       it 'contains the default swapfile' do
@@ -45,7 +45,13 @@ describe 'swap_file class' do
       end
 
       it 'contains the default fstab setting' do
-        shell('cat /etc/fstab | grep /mnt/swapfile.fallocate', acceptable_exit_codes: [0])
+        shell('grep /mnt/swapfile.fallocate /etc/fstab', acceptable_exit_codes: [0])
+      end
+
+      it 'has our custom fact' do
+        file('/etc/facter/facts.d/voxpupuli-acceptance-env.json') do
+          its(:content) { is_expected.to match(%r{300}) }
+        end
       end
     end
   end
