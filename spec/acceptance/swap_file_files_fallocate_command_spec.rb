@@ -9,6 +9,7 @@ describe 'swap_file::files defined type' do
       swap_file::files { 'default':
         ensure   => present,
         cmd      => 'fallocate',
+        swapfilesize => '#{SWAPFILE_SIZE}',
       }
       EOS
 

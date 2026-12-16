@@ -9,11 +9,13 @@ describe 'swap_file::files defined type' do
       swap_file::files { 'tmp file swap 1':
       ensure   => present,
         swapfile => '/mnt/swapfile1',
+        swapfilesize => '#{SWAPFILE_SIZE}',
       }
 
       swap_file::files { 'tmp file swap 2':
       ensure   => present,
         swapfile => '/mnt/swapfile2',
+        swapfilesize => '#{SWAPFILE_SIZE}',
       }
       EOS
 

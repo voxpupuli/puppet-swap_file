@@ -11,10 +11,12 @@ describe 'swap_file class' do
           files => {
             'swapfile' => {
               ensure => 'present',
+              swapfilesize => '#{SWAPFILE_SIZE}',
             },
             'use fallocate' => {
               swapfile => '/mnt/swapfile.fallocate',
               cmd      => 'fallocate',
+              swapfilesize => '#{SWAPFILE_SIZE}',
             },
             'remove swap file' => {
               ensure   => 'absent',
