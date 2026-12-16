@@ -27,11 +27,11 @@ describe 'swap_file::files defined type' do
       end
 
       it 'contains the given fstab setting' do
-        shell('cat /etc/fstab | grep /mnt/swapfile', acceptable_exit_codes: [0])
+        shell('grep /mnt/swapfile /etc/fstab', acceptable_exit_codes: [0])
         if ['FreeBSD'].include?(fact('os.family'))
-          shell('cat /etc/fstab | grep md99', acceptable_exit_codes: [0])
+          shell('grep md99 /etc/fstab', acceptable_exit_codes: [0])
         else
-          shell('cat /etc/fstab | grep defaults', acceptable_exit_codes: [0])
+          shell('grep defaults /etc/fstab', acceptable_exit_codes: [0])
         end
       end
     end
