@@ -47,6 +47,12 @@ describe 'swap_file class' do
       it 'contains the default fstab setting' do
         shell('grep /mnt/swapfile.fallocate /etc/fstab', acceptable_exit_codes: [0])
       end
+
+      it 'has our custom fact' do
+        file('/etc/facter/facts.d/voxpupuli-acceptance-env.json') do
+          its(:content) { is_expected.to match(%r{300}) }
+        end
+      end
     end
   end
 end
